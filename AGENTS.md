@@ -1,10 +1,10 @@
 # estack
 
-This repo is a personal Claude Code, Codex, and Cursor plugin scaffold.
+This repo is a personal Claude Code and Codex plugin scaffold.
 
-Shared skills must work in Claude Code, Codex, and Cursor. Tool-specific
-features are allowed only when paired with a fallback that gives the other
-tools equivalent behavior.
+Shared skills must work in Claude Code and Codex. Tool-specific features are
+allowed only when paired with a fallback that gives the other tool equivalent
+behavior.
 
 ## Current shape
 
@@ -18,9 +18,7 @@ Keep plugin and refresh machinery working:
 - `plugins/estack/.codex-plugin/plugin.json`
 - `plugins/estack/skills-claude/`
 - `plugins/estack/skills-codex/`
-- `plugins/estack/skills-cursor/`
 - `plugins/estack/claude/`
-- `plugins/estack/cursor/`
 - `.claude-plugin/marketplace.json`
 - `.agents/plugins/marketplace.json`
 - `scripts/build-plugins.sh`
@@ -28,7 +26,6 @@ Keep plugin and refresh machinery working:
 - `scripts/refresh-remotes.sh`
 - `scripts/sync.sh`
 - `scripts/install-codex.sh`
-- `scripts/install-cursor.sh`
 - `scripts/install-home-instructions.sh`
 
 `scripts/build-plugins.sh` composes host-specific packages under `.generated/`.
@@ -59,10 +56,9 @@ by hand shows what it prints, not which sessions receive it.
 When asked to add a skill, create `plugins/estack/skills/<skill-name>/SKILL.md`.
 A skill that only makes sense in Claude Code belongs in
 `plugins/estack/skills-claude/`. A Codex-only skill belongs in
-`plugins/estack/skills-codex/`. A Cursor-only skill belongs in
-`plugins/estack/skills-cursor/`.
-Use the plain skill name for its folder and frontmatter. Claude Code, Codex, and
-Cursor expose it under the `estack` plugin namespace, so no extra skill-name
+`plugins/estack/skills-codex/`.
+Use the plain skill name for its folder and frontmatter. Claude Code and Codex
+expose it under the `estack` plugin namespace, so no extra skill-name
 prefix is needed.
 Keep the skill focused. Do not recreate the old bundled suite unless the user asks
 for a specific skill because the need has come up again.
@@ -79,11 +75,9 @@ Default to broad principles, natural next steps, and examples of possible homes
 for the work rather than exhaustive lists.
 
 - Prefer wording that leaves the agent room to improve the relevant artifact.
-- Write for durability across model families, not just newer versions of one.
-  Shared skills run on Claude and on GPT-class models through Codex, so one
-  model handling something unaided is not grounds to cut it. Capture enduring
-  intent, constraints, and quality bars rather than instructions that
-  compensate for current model limitations.
+- Write for durability across model families: shared skills run on Claude and on
+  GPT-class models through Codex. Cut what the current strong Claude and GPT
+  models both do unaided. Keep intent, limits, and quality bars.
 - Avoid phrases like "produce one of" unless the skill truly has a closed set of
   valid outputs.
 - Do not hard-code scale unless the user or domain requires it. Let the agent

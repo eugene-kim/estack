@@ -20,14 +20,12 @@ record, then ask Git for the repo root:
 ```bash
 repo="$( { sed -n '/"estack"/,/}/s/.*"path": "\(.*\)".*/\1/p' ~/.claude/plugins/known_marketplaces.json
            sed -n '/^\[marketplaces\.estack\]/,/^\[/s/^source = "\(.*\)"/\1/p' ~/.codex/config.toml
-           readlink ~/.cursor/plugins/local/estack
          } 2>/dev/null | head -1 )"
 repo="$(git -C "${repo:?no estack marketplace record found}" rev-parse --show-toplevel)"
 ```
 
-The first `sed` reads Claude Code's marketplace record, the second reads Codex's,
-and `readlink` reads Cursor's local plugin link. Any one is enough. The `git`
-call confirms the path is a real clone. Keep the `:?` guard: `git -C ""` does not fail, it
+The first `sed` reads Claude Code's marketplace record and the second reads Codex's.
+Either one is enough. The `git` call confirms the path is a real clone. Keep the `:?` guard: `git -C ""` does not fail, it
 returns the repo you are standing in, so an empty result would quietly point at
 the wrong repository. Do not resolve a cached `SKILL.md` with `readlink -f`: the
 plugin caches hold real files, not symlinks into the clone, so that path leads
@@ -39,14 +37,13 @@ Use the estack checkout the session was given, or clone
 https://github.com/eugene-kim/estack into a scratch directory, and work there.
 
 Edit shared skills under `$repo/plugins/estack/skills/...`, Claude-only skills
-under `$repo/plugins/estack/skills-claude/...`, Codex-only skills under
-`$repo/plugins/estack/skills-codex/...`, and Cursor-only skills under
-`$repo/plugins/estack/skills-cursor/...`. Do not edit generated or cached plugin
+under `$repo/plugins/estack/skills-claude/...`, and Codex-only skills under
+`$repo/plugins/estack/skills-codex/...`. Do not edit generated or cached plugin
 copies, or loose user-level copies such as `~/.claude/skills` or
 `~/.agents/skills`.
 
 After changing estack skills, commit and push from the clone, then run
-`$repo/scripts/refresh.sh` so Claude Code, Codex, and Cursor pick up the plugin
+`$repo/scripts/refresh.sh` so Claude Code and Codex pick up the plugin
 update. A Claude Code cloud session has nothing to refresh. It installs estack
 from GitHub `main` when its environment cache is built, and `refresh.sh` run
 there only rewires that container.
@@ -61,7 +58,7 @@ there only rewires that container.
 - Once the user invokes `estack:dev` for an increment, keep that workflow active across follow-up turns on the same branch or PR until merge, an explicit stop, or a blocker. The user does not need to invoke the skill again.
 - The user sometimes dictates messages, so transcription may introduce errors. If wording is unclear or inconsistent, ask a focused clarification question rather than guessing.
 - For one-off scripts, use TypeScript unless it cannot reasonably do the job. Do not use Python when TypeScript is viable.
-- Secrets come from the checkout `.env`, which `bun run env:make:local` generates from 1Password once. Read every secret from `.env` (or copy the primary checkout `.env` into a worktree). Never run `op` for a value that `.env` has, and never run `op` once per secret: every `op` process is a separate approval prompt on the user screen. If `.env` lacks a key, add it to `.env.tpl` and regenerate once. If values must come from a vault that `.env` does not cover, make one `op inject` call into one mode-600 file, then set everything from that file (for a Worker, `wrangler secret bulk`). A script that runs `op` more than once is wrong.
+- Secrets come from 1Password at run time. Use the command the repository gives for loading them, such as `bun run with-env -- <command>` in ti. Never run `op` once per secret: every `op` process is a separate approval prompt on the user screen. If a value has no such command, make one `op inject` call into one mode-600 file, then set everything from that file (for a Worker, `wrangler secret bulk`). A script that runs `op` more than once is wrong.
 - Report a task's status only after a fresh read from the task tracker. Never reuse a status from memory, a conversation summary, or an earlier message because the user can change it at any time. If a delegated claim reports a before-status other than `Ready`, restore that status, stop, and report the mismatch to the lead instead of proceeding.
 - Open pull requests as ready for review. In the estack workflow, a missing `ai-review:LGTM` remains active work owned by the PR manager.
 - When proposing an edit to guidance prose, such as a skill, an `AGENTS.md` or `CLAUDE.md`, a repo `.estack/skills/*.md` override, or these instructions, show the exact text to be added, changed, or removed, verbatim and in place, and wait for approval before writing it. A summary or paraphrase is not enough; the phrasing is the decision.
