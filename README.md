@@ -1,6 +1,6 @@
 # estack
 
-estack is a personal Claude Code, Codex, and Cursor plugin scaffold.
+estack is a personal Claude Code and Codex plugin scaffold.
 
 The previous bundled skill suite has been removed. New skills are added only
 when a real need appears, then installed through the same plugin refresh flow.
@@ -10,21 +10,18 @@ when a real need appears, then installed through the same plugin refresh flow.
 - `plugins/estack/skills/` contains shared skills.
 - `plugins/estack/skills-claude/` contains Claude Code-only skills.
 - `plugins/estack/skills-codex/` contains Codex-only skills.
-- `plugins/estack/skills-cursor/` contains Cursor-only skills.
 - `plugins/estack/claude/` contains Claude Code-only hooks and scripts, plus the
   text they inject: `fable-lead.md` and the shared `estack-instructions.md`,
   which `home/estack-instructions.md` links to.
-- `plugins/estack/cursor/` contains the portable Cursor plugin manifest.
 - `scripts/build-plugins.sh` composes the host packages under `.generated/`.
 - `scripts/refresh.sh` builds and refreshes each installed host.
 - `scripts/refresh-remotes.sh` synchronizes configured remote hosts after a
   local refresh.
 - `scripts/install-codex.sh` installs or refreshes the Codex plugin and cleans
   old estack-owned personal and direct-fallback skill symlinks.
-- `scripts/install-cursor.sh` installs the Cursor package as a native local plugin.
 - `scripts/install-home-instructions.sh` surfaces estack's global instructions
   to Claude Code and Codex. A Claude Code cloud session gets them from the
-  plugin's hooks instead. Cursor reads repository `AGENTS.md` files natively.
+  plugin's hooks instead.
 
 ## Add a skill
 
@@ -51,7 +48,7 @@ git push origin main
 ```
 
 In Codex, use Force Reload Skills or start a new thread. Restart Claude Code for
-its refreshed plugin install to apply. In Cursor, run `Developer: Reload Window`.
+its refreshed plugin install to apply.
 
 Each provider must expose estack through one discovery path. Provider plugins
 are the normal installation. Direct user skills are only a fallback for a
