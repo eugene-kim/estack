@@ -14,6 +14,7 @@ Start at the earliest phase that settles something still uncertain, and skip pha
 ## Rules
 
 - Keep going until the change is merged, the user stops it, or a blocker needs the user: a permission, a product decision, or feedback the plan calls for. Follow-up requests on the same branch or PR stay in this cycle.
+- Merge only when the user or the repository's instructions authorize it. Otherwise stop once the PR is ready to merge.
 - Give each independently reviewable increment its own PR. In a stack, start the next increment while the parent is in review, and rebase it when the parent changes.
 - Opening or updating a PR starts a review of the new head at once, alongside CI. Do not end the turn before it has started. Without PR access, review the local diff and say so.
 - The session running this cycle decides the response to every finding, even when it delegates the fix.
