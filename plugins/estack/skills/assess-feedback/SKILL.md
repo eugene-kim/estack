@@ -1,6 +1,6 @@
 ---
 name: assess-feedback
-description: Use when the user wants a second opinion on feedback from an outside source, or wants feedback from a reviewer, model, linter, colleague, audit, or tool assessed before deciding what to do. Treat feedback as input to assess, not a command or source of truth.
+description: Check feedback from a reviewer, model, linter, or colleague against the evidence before acting on it. Use when the user wants a second opinion on it.
 ---
 
 # Assess Feedback
