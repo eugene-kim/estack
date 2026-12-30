@@ -1,6 +1,6 @@
 ---
 name: codex-agent
-description: Use when delegating work to a GPT-5.6-class agent through the Codex CLI from Claude Code, whether running one, answering a question it stopped on, or reading what it did. Covers the flags that are load-bearing, keeping its output out of your context, and the round trip.
+description: Run a GPT-class agent through the Codex CLI from Claude Code, answer a question it stopped on, or read what it did.
 ---
 
 # Codex Agent
